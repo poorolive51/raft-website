@@ -54,8 +54,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if ('IntersectionObserver' in window && revealElements.length > 0) {
     const observerOptions = {
       root: null, // viewport
-      threshold: 0.15, // trigger when 15% visible
-      rootMargin: '0px 0px -50px 0px' // offset slightly
+      threshold: 0, // trigger as soon as any part enters viewport (handles tall sections on desktop & mobile)
+      rootMargin: '0px 0px -20px 0px'
     };
 
     const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -70,6 +70,17 @@ document.addEventListener('DOMContentLoaded', () => {
     revealElements.forEach(el => {
       revealObserver.observe(el);
     });
+
+    // Immediately reveal any target navigated to via #anchor hash
+    const revealHashTarget = () => {
+      if (!window.location.hash) return;
+      const target = document.querySelector(window.location.hash);
+      if (!target) return;
+      if (target.classList.contains('reveal')) target.classList.add('active');
+      target.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+    };
+    window.addEventListener('hashchange', revealHashTarget);
+    revealHashTarget();
   } else {
     // Fallback if IntersectionObserver is not supported
     revealElements.forEach(el => el.classList.add('active'));

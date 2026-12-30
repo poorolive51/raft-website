@@ -39,7 +39,7 @@
       margin-bottom: 6rem;
     }
 
-    .pillar-section { margin-bottom: 4rem; }
+    .pillar-section { margin-bottom: 4rem; scroll-margin-top: 95px; }
 
     .pillar-header {
       display: flex;
@@ -75,8 +75,18 @@
       border-bottom: 1px solid var(--color-border);
       background: linear-gradient(180deg, rgba(45, 49, 146, 0.03) 0%, transparent 100%);
     }
-    .partner-header .partner-img { width: 300px; height: auto; border-radius: 0; object-fit: cover; flex-shrink: 0; border-right: 1px solid var(--color-border); border-top-left-radius: var(--border-radius-lg); }
-    .partner-header .partner-info { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .partner-header .partner-img {
+      width: 320px;
+      min-height: 240px;
+      max-height: 360px;
+      border-radius: 0;
+      object-fit: cover;
+      object-position: center 20%;
+      flex-shrink: 0;
+      border-right: 1px solid var(--color-border);
+      border-top-left-radius: var(--border-radius-lg);
+    }
+    .partner-header .partner-info { padding: 2.25rem 2.5rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
     .partner-header .partner-info h3 { font-size: 1.5rem; margin-bottom: 0.25rem; color: var(--color-primary); }
     
     .partner-title-meta {
@@ -94,6 +104,13 @@
     .partner-header .partner-info .partner-url { font-size: 0.88rem; color: var(--color-secondary); font-weight: 600; display: inline-flex; align-items: center; }
     .partner-header .partner-info .partner-url a { color: var(--color-secondary); text-decoration: none; transition: var(--transition-fast); display: inline-flex; align-items: center; gap: 0.25rem; }
     .partner-header .partner-info .partner-url a:hover { color: var(--color-primary); }
+
+    .partner-description {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: var(--color-text);
+      line-height: 1.6;
+    }
 
     .project-card {
       padding: 2.25rem 2.5rem;
@@ -118,8 +135,10 @@
     }
     .project-card .impact-stat {
       text-align: center;
-      min-width: 90px;
-      padding: 0.75rem 1.1rem;
+      min-width: 110px;
+      flex: 1 1 140px;
+      max-width: 260px;
+      padding: 0.85rem 1.1rem;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 248, 255, 0.65) 100%);
       border: 1px solid rgba(45, 49, 146, 0.08);
       border-radius: var(--border-radius-md);
@@ -131,15 +150,25 @@
       box-shadow: 0 6px 16px rgba(45, 49, 146, 0.08);
       border-color: rgba(0, 173, 239, 0.35);
     }
-    .project-card .impact-stat .stat-value { font-size: 1.4rem; font-weight: 700; color: var(--color-primary); font-family: var(--font-heading); }
-    .project-card .impact-stat .stat-label { font-size: 0.78rem; color: var(--color-text-muted); line-height: 1.3; margin-top: 0.15rem; }
+    .project-card .impact-stat .stat-value { font-size: 1.35rem; font-weight: 700; color: var(--color-primary); font-family: var(--font-heading); line-height: 1.2; }
+    .project-card .impact-stat .stat-label { font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.35; margin-top: 0.25rem; }
 
     .impact-label-tag { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--color-primary); margin-bottom: 0.5rem; }
     .impact-label-tag::before { content: '⚡'; font-size: 0.8rem; }
 
     @media (max-width: 768px) {
-      .partner-header { flex-direction: column; text-align: center; padding: 1.5rem; }
+      .partner-header { flex-direction: column; text-align: left; padding: 0; }
+      .partner-header .partner-img {
+        width: 100%;
+        height: 240px;
+        max-height: 240px;
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+        border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+      }
+      .partner-header .partner-info { padding: 1.5rem; }
       .project-card { padding: 1.5rem; }
+      .project-card .impact-stat { max-width: none; }
       .pillar-header { flex-direction: column; text-align: center; gap: 0.5rem; }
       .pillar-header .pillar-count { margin-left: 0; }
     }
@@ -176,8 +205,6 @@
         <p>At RAFT, we believe that meaningful change begins with the courage to imagine a different future. We support ideas that look at problems differently, trust communities as drivers of progress, and use knowledge to open new pathways for impact.</p>
       </div>
 
-
-
       <!-- Grid of 5 Focus Areas -->
       <div class="focus-grid reveal">
         <a href="#education" class="card" style="text-decoration: none; color: inherit;">
@@ -197,7 +224,7 @@
               <path d="M11 20v-5a4 4 0 0 1 4-4h5"/>
             </svg>
           </div>
-          <h3>2. Biodiversity & Conservation</h3>
+          <h3>2. Biodiversity &amp; Conservation</h3>
           <p>Protect biodiversity, wildlife habitats, and critical ecosystems. Support community-led conservation through science-based solutions.</p>
         </a>
         <a href="#livelihoods" class="card" style="text-decoration: none; color: inherit;">
@@ -251,16 +278,16 @@
       </div>
 
       <!-- ═══════════════════════════════════════════════ -->
-      <!-- SECTION: PARTNERS IN CHANGE & PROJECTS               -->
+      <!-- SECTION: PARTNERS IN CHANGE & PROJECTS          -->
       <!-- ═══════════════════════════════════════════════ -->
       <div class="section-header reveal" style="margin-top: 0;">
         <h2>Partners in Change</h2>
         <p>Through trust-based partnerships, flexible funding, and sustained collaboration, we walk alongside organisations that turn vision into lasting impact. Each partner leads one or more projects funded by RAFT.</p>
       </div>
 
-      <!-- PILLAR: EDUCATION -->
-      <div id="education" class="pillar-section reveal">
-        <div class="pillar-header">
+      <!-- PILLAR 1: EDUCATION -->
+      <div id="education" class="pillar-section">
+        <div class="pillar-header reveal">
           <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
             <path d="M6 12v5c3 3 9 3 12 0v-5"/>
@@ -269,14 +296,14 @@
         </div>
 
         <!-- Partner: Aatmaja Foundation -->
-        <div class="partner-card">
+        <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_aatmaja.jpg" alt="Aatmaja Foundation" class="partner-img">
+            <img src="/images/partner_aatmaja_v2.jpg" alt="Aatmaja Foundation scholars celebrating with Dr. Priti Rao" class="partner-img" loading="lazy">
             <div class="partner-info">
               <h3>Aatmaja Foundation</h3>
               <div class="partner-title-meta">Pune | Girls from socioeconomically disadvantaged backgrounds</div>
               <div class="partner-url"><a href="https://aatmaja.org" target="_blank" rel="noopener noreferrer">aatmaja.org <svg class="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></div>
-              <p class="partner-description" style="margin-top: 1rem; font-size: 0.95rem; color: var(--color-text); line-height: 1.6;">Aatmaja Foundation, a Pune-based non-profit registered under the Bombay Public Trust Act (Reg. No. E-7109), empowers underprivileged girls through education, mentoring, and career guidance. Founded in 2015 with just 20 girls, it now supports over 400 beneficiaries and has positively impacted more than 500 girls across Maharashtra. More than a scholarship program, Aatmaja is a nurturing ecosystem committed to shaping confident, independent, and skilled young women from disadvantaged communities.</p>
+              <p class="partner-description">Aatmaja Foundation, a Pune-based non-profit registered under the Bombay Public Trust Act (Reg. No. E-7109), empowers underprivileged girls through education, mentoring, and career guidance. Founded in 2015 with just 20 girls, it now supports over 400 beneficiaries and has positively impacted more than 500 girls across Maharashtra. More than a scholarship program, Aatmaja is a nurturing ecosystem committed to shaping confident, independent, and skilled young women from disadvantaged communities.</p>
             </div>
           </div>
           <div class="project-card">
@@ -302,37 +329,38 @@
         </div>
 
         <!-- Partner: Ayang Trust -->
-        <div class="partner-card">
+        <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_hummingbird.jpg" alt="Ayang Trust – The Hummingbird School" class="partner-img">
+            <img src="/images/partner_hummingbird.jpg" alt="Ayang Trust – The Hummingbird School" class="partner-img" loading="lazy">
             <div class="partner-info">
               <h3>Ayang Trust</h3>
               <div class="partner-title-meta">Majuli, Assam | Children from Mising Tribe, Assam</div>
               <div class="partner-url"><a href="https://thehummingbirdschool.in" target="_blank" rel="noopener noreferrer">thehummingbirdschool.in <svg class="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></div>
-              <p class="partner-description" style="margin-top: 1rem; font-size: 0.95rem; color: var(--color-text); line-height: 1.6;">The Hummingbird School operationalizes holistic education for underserved rural, tribal, and remote children aligned with India’s National Education Policy 2020. Beyond academics, it nurtures social, physical, and emotional growth. Educators nationwide visit to train, engage, and take practices back to their communities. Over the years, the school has hosted 500+ educators from multiple organizations, each impacting at least 25 learners—an estimated 12,500 children. Insights also inform Ayang Trust’s education programs across Northeast India, multiplying quality and reach for all.</p>
+              <p class="partner-description">The Hummingbird School operationalizes holistic education for underserved rural, tribal, and remote children aligned with India’s National Education Policy 2020. Beyond academics, it nurtures social, physical, and emotional growth. Educators nationwide visit to train, engage, and take practices back to their communities. Over the years, the school has hosted 500+ educators from multiple organizations, each impacting at least 25 learners—an estimated 12,500 children. Insights also inform Ayang Trust’s education programs across Northeast India, multiplying quality and reach for all.</p>
             </div>
           </div>
           <div class="project-card">
             <div class="project-label">Project</div>
             <h4>Creating First Generation Learners — The Hummingbird School</h4>
-            <div class="project-meta">Majuli, Assam | Children from Mising Tribe | Grant: 2025 – 2029</div>
+            <div class="project-meta">Majuli, Assam | Children from Mising Tribe, Assam | Grant: 2025 – 2029</div>
             <div class="project-desc">
-              <p style="margin-bottom: 0.75rem;">The Hummingbird School, under Ayang Trust, operates at the intersection of education and resilience in the flood-affected communities of Majuli, which continue to grapple with poor connectivity, fragile infrastructure, and deep-rooted socio-economic challenges. The Hummingbird School has been committed to ensuring access to quality education for these children.</p>
-              <p>The pedagogy and the curriculum deviate from conventional learning methods, emphasizing experiential learning, inquiry-driven and context-relevant learning. This has allowed the children to connect their education with their lived realities while developing their curiosity, creativity and critical thinking.</p>
+              <p style="margin-bottom: 0.75rem;">Established through a collective effort of 19 Mising tribal villages, The Hummingbird School and Residential Home enables access to quality education for children from underserved and flood-affected communities in Majuli, Assam.</p>
+              <p>Moving beyond conventional rote-based education, the school adopts an experiential, inquiry-driven and culturally rooted approach to learning. It places equal emphasis on academic development, creativity, critical thinking, leadership and life skills. Its residential facility provides a safe and nurturing environment for children from challenging family circumstances.</p>
             </div>
-            <div class="impact-label-tag">Impact</div>
+            <div class="impact-label-tag">Impact Snapshot</div>
             <div class="impact-row">
-              <div class="impact-stat"><div class="stat-value">37 Students</div><div class="stat-label">Tuition &amp; residential support through Classes 8–10</div></div>
-              <div class="impact-stat"><div class="stat-value">1st Gen</div><div class="stat-label">Learners from Mising tribe</div></div>
-              <div class="impact-stat"><div class="stat-value">4+</div><div class="stat-label">Years of sustained support</div></div>
+              <div class="impact-stat"><div class="stat-value">22</div><div class="stat-label">Grade 8 students receive tuition support</div></div>
+              <div class="impact-stat"><div class="stat-value">15</div><div class="stat-label">Students receive residential support</div></div>
+              <div class="impact-stat"><div class="stat-value">1st Gen</div><div class="stat-label">Learners from Mising tribal community</div></div>
+              <div class="impact-stat"><div class="stat-value">First Prize</div><div class="stat-label">Among 23 schools in science model-making competition</div></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PILLAR: BIODIVERSITY & CONSERVATION -->
-      <div id="biodiversity" class="pillar-section reveal">
-        <div class="pillar-header">
+      <!-- PILLAR 2: BIODIVERSITY & CONSERVATION -->
+      <div id="biodiversity" class="pillar-section">
+        <div class="pillar-header reveal">
           <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.1 2 9a9 9 0 0 1-10 9Z"/>
             <path d="M11 20v-5a4 4 0 0 1 4-4h5"/>
@@ -341,14 +369,14 @@
         </div>
 
         <!-- Partner: Sahyadri Sankalp Society -->
-        <div class="partner-card">
+        <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_sahyadri_2.jpg" alt="Sahyadri Sankalp Society" class="partner-img">
+            <img src="/images/partner_sahyadri_2.jpg" alt="Sahyadri Sankalp Society" class="partner-img" loading="lazy">
             <div class="partner-info">
               <h3>Sahyadri Sankalp Society</h3>
               <div class="partner-title-meta">Ratnagiri | Malabar Pied Hornbill, Great Hornbill, Malabar Grey Hornbill</div>
               <div class="partner-url"><a href="https://sahyadrisankalpsociety.org" target="_blank" rel="noopener noreferrer">sahyadrisankalpsociety.org <svg class="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></div>
-              <p class="partner-description" style="margin-top: 1rem; font-size: 0.95rem; color: var(--color-text); line-height: 1.6;">Sahyadri Sankalp Society is a registered non-profit organisation under the Societies Registration Act, 1860, and the Public Trust Act, 1950, working to protect the fragile ecosystems of the Sahyadri region. Founded by ecologists and community leaders, the Society conserves the Western Ghats, a UNESCO World Heritage Site. Through conservation, sustainable development, and community empowerment, it partners with communities, youth, women, and farmers to restore habitats, promote eco-friendly practices, and support sustainable livelihoods for a healthier future.</p>
+              <p class="partner-description">Sahyadri Sankalp Society is a registered non-profit organisation under the Societies Registration Act, 1860, and the Public Trust Act, 1950, working to protect the fragile ecosystems of the Sahyadri region. Founded by ecologists and community leaders, the Society conserves the Western Ghats, a UNESCO World Heritage Site. Through conservation, sustainable development, and community empowerment, it partners with communities, youth, women, and farmers to restore habitats, promote eco-friendly practices, and support sustainable livelihoods for a healthier future.</p>
             </div>
           </div>
           <div class="project-card">
@@ -358,24 +386,26 @@
             <div class="project-desc">
               The Western Ghats is home to three iconic Hornbill species. These birds are critical seed dispersers, shaping forest regeneration and structure. However, their survival is threatened by loss of nesting and fruiting trees, forest degradation and fragmentation and lack of public awareness. The project focuses on a landscape-level conservation approach emphasizing nest protection, habitat restoration and community involvement.
             </div>
-            <div class="impact-label-tag">Impact</div>
+            <div class="impact-label-tag">Impact Snapshot</div>
             <div class="impact-row">
-              <div class="impact-stat"><div class="stat-value">102</div><div class="stat-label">Nest sites identified</div></div>
+              <div class="impact-stat"><div class="stat-value">103</div><div class="stat-label">Nest sites identified</div></div>
               <div class="impact-stat"><div class="stat-value">61</div><div class="stat-label">Active nests documented</div></div>
               <div class="impact-stat"><div class="stat-value">100+</div><div class="stat-label">Monitored by community</div></div>
               <div class="impact-stat"><div class="stat-value">5,500+</div><div class="stat-label">Seeds collected</div></div>
-              <div class="impact-stat"><div class="stat-value">4,000+</div><div class="stat-label">Seeds sown in nursery</div></div>
+              <div class="impact-stat"><div class="stat-value">3,000+</div><div class="stat-label">Saplings produced</div></div>
             </div>
           </div>
         </div>
 
         <!-- Partner: HEAL -->
-        <div class="partner-card">
+        <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_heal.jpg" alt="Human &amp; Environment Alliance League" class="partner-img">
+            <img src="/images/partner_heal_v2.jpg" alt="Children welcoming HEAL's Catapults to Cameras Mobile Field Library" class="partner-img" loading="lazy">
             <div class="partner-info">
               <h3>Human &amp; Environment Alliance League (HEAL)</h3>
+              <div class="partner-title-meta">Jhargram, West Bengal | Boys from Hunting Communities &amp; Wildlife</div>
               <div class="partner-url"><a href="https://healearth.in" target="_blank" rel="noopener noreferrer">healearth.in <svg class="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></div>
+              <p class="partner-description">Human &amp; Environment Alliance League (HEAL) works towards wildlife conservation, habitat protection and human-wildlife coexistence. Its multidisciplinary approach combines scientific research, grassroots community engagement, legal interventions and policy advocacy. Working closely with local communities, civil society and government agencies, HEAL addresses both immediate threats to biodiversity and the systemic challenges contributing to ecological degradation. By empowering communities to become active participants in conservation, HEAL seeks to safeguard vulnerable species and ecosystems while fostering sustainable coexistence between humans and wildlife.</p>
             </div>
           </div>
           <div class="project-card">
@@ -387,21 +417,50 @@
               <p style="margin-bottom: 0.75rem;">In these villages, boys are handed catapults as young as age three. By adolescence, participation in mass hunts is a rite of masculinity and belonging. The solution starts with children. When boys in these communities are given cameras, mentorship, and recognition, their relationship with nature shifts fundamentally.</p>
               <p>Catapults to Cameras — a critically acclaimed documentary by wildlife filmmaker Ashwika Kapur and HEAL's field team — followed five adolescent boys who voluntarily gave up their catapults and became wildlife enthusiasts and conservation ambassadors. The film earned international recognition, turning a grassroots experiment into a global conversation. This project scales that model.</p>
             </div>
-            <div class="impact-label-tag">Expected Impact</div>
+            <div class="impact-label-tag">Impact Snapshot</div>
             <div class="impact-row">
               <div class="impact-stat"><div class="stat-value">1</div><div class="stat-label">Mobile Field Library across 12 villages</div></div>
-              <div class="impact-stat"><div class="stat-value">12</div><div class="stat-label">Children trained in photography &amp; wildlife</div></div>
-              <div class="impact-stat"><div class="stat-value">Kids'</div><div class="stat-label">Nature Clubs formed</div></div>
-              <div class="impact-stat"><div class="stat-value">12+</div><div class="stat-label">Workshops &amp; screenings</div></div>
-              <div class="impact-stat"><div class="stat-value">1</div><div class="stat-label">District-level exhibition</div></div>
+              <div class="impact-stat"><div class="stat-value">60</div><div class="stat-label">Children engaged in photography &amp; wildlife observation</div></div>
+              <div class="impact-stat"><div class="stat-value">6</div><div class="stat-label">Girls introduced to photography</div></div>
+              <div class="impact-stat"><div class="stat-value">24</div><div class="stat-label">Programmes conducted in hunting villages</div></div>
+              <div class="impact-stat"><div class="stat-value">1</div><div class="stat-label">Kids' photography exhibition attended by 80 villagers</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Partner: Nature Conservation Foundation (NCF) -->
+        <div class="partner-card reveal">
+          <div class="partner-header">
+            <img src="/images/partner_ncf.jpg" alt="Ram Rai ecological restoration site in the Western Ghats" class="partner-img" style="object-position: center center;" loading="lazy">
+            <div class="partner-info">
+              <h3>Nature Conservation Foundation (NCF)</h3>
+              <div class="partner-title-meta">Western Ghats | Private properties &amp; abandoned agricultural lands</div>
+              <div class="partner-url"><a href="https://ncf-india.org" target="_blank" rel="noopener noreferrer">ncf-india.org <svg class="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></div>
+              <p class="partner-description">Nature Conservation Foundation (NCF) brings together scientific research and socially conscious conservation action to address India's wildlife conservation challenges. Its work spans diverse terrestrial and marine habitats, building a deeper understanding of wildlife ecology and its relationship with human society. Guided by science and ethics, NCF translates research into context-relevant conservation interventions. Its long-term research and ecological restoration efforts across the forests and plantations of the Western Ghats seek to restore degraded habitats, conserve biodiversity and strengthen the scientific foundations of sustainable conservation.</p>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-label">Project</div>
+            <h4>Ram Rai</h4>
+            <div class="project-meta">Western Ghats | Private properties &amp; abandoned agricultural lands | Grant: 2026 – 2036</div>
+            <div class="project-desc">
+              <p style="margin-bottom: 0.75rem;">Located in the Western Ghats, 'Ram Rai' is an ecological restoration and biodiversity conservation initiative on the land belonging to Dr. Priti Rao, Managing Trustee of Rao Family Trust, and her siblings Abhay Sakhalkar and Vaijayanti Kamat. The programme is named in loving memory of their father, Shri Ramchandra Sakhalkar.</p>
+              <p>In partnership with the Nature Conservation Foundation (NCF), the initiative aims to restore degraded forest patches and abandoned agricultural lands through the protection and planting of indigenous tree species that support native wildlife and strengthen the region's ecological health. Ram Rai also seeks to demonstrate how responsible stewardship of privately owned land can contribute to long-term biodiversity conservation.</p>
+            </div>
+            <div class="impact-label-tag">Expected Impact</div>
+            <div class="impact-row">
+              <div class="impact-stat"><div class="stat-value">1,500</div><div class="stat-label">Native tree saplings planted</div></div>
+              <div class="impact-stat"><div class="stat-value">2 Hectares</div><div class="stat-label">Ecological restoration</div></div>
+              <div class="impact-stat"><div class="stat-value">Biodiversity</div><div class="stat-label">Conservation to support local wildlife</div></div>
+              <div class="impact-stat"><div class="stat-value">Awareness</div><div class="stat-label">Inspiring responsible land stewardship</div></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PILLAR: LIVELIHOODS -->
-      <div id="livelihoods" class="pillar-section reveal">
-        <div class="pillar-header">
+      <!-- PILLAR 3: LIVELIHOODS -->
+      <div id="livelihoods" class="pillar-section">
+        <div class="pillar-header reveal">
           <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
             <circle cx="9" cy="7" r="4"/>
@@ -412,12 +471,14 @@
         </div>
 
         <!-- Partner: Mann Deshi Foundation -->
-        <div class="partner-card">
+        <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_manndeshi.jpg" alt="Mann Deshi Foundation" class="partner-img">
+            <img src="/images/partner_manndeshi_v2.jpg" alt="Mann Deshi Foundation women farmers gathering" class="partner-img" loading="lazy">
             <div class="partner-info">
               <h3>Mann Deshi Foundation</h3>
+              <div class="partner-title-meta">Satara, Sangli, Solapur, Pune district, Maharashtra | Women farmers</div>
               <div class="partner-url"><a href="https://manndeshifoundation.org" target="_blank" rel="noopener noreferrer">manndeshifoundation.org <svg class="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></div>
+              <p class="partner-description">Mann Deshi Foundation works to strengthen the economic agency of rural women through access to finance, business skills, markets and community support networks. Recognizing that access to capital alone is insufficient, the Foundation supports women micro-entrepreneurs through business schools, mobile training programmes, rural chambers of commerce, mentorship and market linkages. Its approach is rooted in the needs and aspirations identified by women themselves. Mann Deshi seeks to enable women to exercise greater control over their finances, enterprises and life choices while strengthening the communities they belong to.</p>
             </div>
           </div>
           <div class="project-card">
@@ -428,24 +489,26 @@
               <p style="margin-bottom: 0.75rem;">Farmers have largely relied on traditional practices, even though agriculture is a highly technical and scientific field. By focusing on soil, we intervene at the very beginning of the crop cycle, where the foundation of productivity is set.</p>
               <p>The project aims to strengthen the capacity and resilience of 1,500 farmers by improving soil health knowledge, introducing climate-smart agricultural practices, and increasing access to emerging agricultural technologies. Through soil testing services, advanced courses on horticulture farming and knowledge sessions on agri-tech, artificial intelligence in agriculture, climate literacy, and scientific farming methods, the project will equip farmers with the tools and information needed to make data-driven decisions.</p>
             </div>
-            <div class="impact-label-tag">Expected Impact</div>
+            <div class="impact-label-tag">Impact Snapshot</div>
             <div class="impact-row">
-              <div class="impact-stat"><div class="stat-value">1,500</div><div class="stat-label">Women farmers</div></div>
-              <div class="impact-stat"><div class="stat-value">1,200</div><div class="stat-label">Trained in AI &amp; climate literacy</div></div>
-              <div class="impact-stat"><div class="stat-value">250</div><div class="stat-label">Provided with soil testing</div></div>
-              <div class="impact-stat"><div class="stat-value">50</div><div class="stat-label">Advanced horticulture training</div></div>
-              <div class="impact-stat"><div class="stat-value">6</div><div class="stat-label">Exposure visits</div></div>
+              <div class="impact-stat"><div class="stat-value">400+</div><div class="stat-label">Women farmers reached</div></div>
+              <div class="impact-stat"><div class="stat-value">180+</div><div class="stat-label">Trained in scientific agriculture, climate literacy &amp; AI</div></div>
+              <div class="impact-stat"><div class="stat-value">40</div><div class="stat-label">Soil tests conducted</div></div>
+              <div class="impact-stat"><div class="stat-value">18</div><div class="stat-label">Enrolled in advanced horticulture farming</div></div>
+              <div class="impact-stat"><div class="stat-value">Trichogramma Lab</div><div class="stat-label">Inaugurated</div></div>
             </div>
           </div>
         </div>
 
         <!-- Partner: Gokhale Institute -->
-        <div class="partner-card">
+        <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_gokhale_roots.jpg" alt="Gokhale Institute of Politics &amp; Economics" class="partner-img">
+            <img src="/images/partner_gokhale_roots.jpg" alt="Gokhale Institute of Politics &amp; Economics" class="partner-img" loading="lazy">
             <div class="partner-info">
-              <h3>Gokhale Institute of Politics &amp; Economics</h3>
+              <h3>Gokhale Institute of Politics &amp; Economics (GIPE)</h3>
+              <div class="partner-title-meta">Mahad Taluka, Raigad district, Maharashtra | Tribal &amp; marginalized communities</div>
               <div class="partner-url"><a href="https://gipe.ac.in" target="_blank" rel="noopener noreferrer">gipe.ac.in <svg class="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></div>
+              <p class="partner-description">Gokhale Institute of Politics and Economics (GIPE) is one of India's pioneering institutions for economic research and education. Its work spans agricultural and rural economics, public policy, development economics and socio-economic research. Through empirical studies, field surveys, academic programmes and policy analysis, the Institute generates evidence to address complex developmental challenges and inform public decision-making. Over the decades, its research has contributed to the formulation of significant national and state-level policies and institutional frameworks. GIPE seeks to bridge the gap between academic research and practical policy interventions to advance economic development and social welfare.</p>
             </div>
           </div>
           <div class="project-card">
@@ -474,9 +537,9 @@
         </div>
       </div>
 
-      <!-- PILLAR: TECH FOR GOOD -->
-      <div id="tech" class="pillar-section reveal">
-        <div class="pillar-header">
+      <!-- PILLAR 4: TECH FOR GOOD -->
+      <div id="tech" class="pillar-section">
+        <div class="pillar-header reveal">
           <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="4" width="16" height="16" rx="2" ry="2"/>
             <rect x="9" y="9" width="6" height="6"/>
@@ -492,89 +555,174 @@
           <h3>Tech for Good</h3>
         </div>
 
-        <!-- Partner: Shantilal Shanghvi Eye Institute -->
-        <div class="partner-card">
+        <!-- Partner: Shantilal Shanghvi Eye Institute & Remidio -->
+        <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_ssei.jpg" alt="Shantilal Shanghvi Eye Institute" class="partner-img">
+            <img src="/images/partner_ssei_v2.jpg" alt="Project Ujjas community eye care launch with SSEI and Rao Family Trust" class="partner-img" loading="lazy">
             <div class="partner-info">
-              <h3>Shantilal Shanghvi Eye Institute</h3>
+              <h3>Shantilal Shanghvi Eye Institute (SSEI) &amp; Remidio</h3>
+              <div class="partner-title-meta">M/E Ward, Mumbai, Maharashtra | Community residents</div>
               <div class="partner-url"><a href="https://ssei.care" target="_blank" rel="noopener noreferrer">ssei.care <svg class="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></div>
+              <p class="partner-description">Shantilal Shanghvi Eye Institute (SSEI) works towards reducing avoidable vision loss and preventable blindness through comprehensive eye care, clinical research, education and community-based interventions. By combining clinical expertise, technology and community engagement, SSEI seeks to make quality eye care more accessible and equitable for underserved populations. Remidio is a medical technology company that leverages innovation to make quality eye care accessible, affordable and scalable. Its portable diagnostic devices and AI-enabled screening solutions enable early detection of eye diseases at the point of care, even in resource-constrained settings.</p>
             </div>
           </div>
           <div class="project-card">
             <div class="project-label">Project</div>
-            <h4>Prevention of Avoidable Blindness</h4>
+            <h4>Ujjas</h4>
             <div class="project-meta">M/E Ward, Mumbai, Maharashtra | Residents | Grant: 2026 – 2027</div>
             <div class="project-desc">
               <p style="margin-bottom: 0.75rem;">Maharashtra's rate of blindness and visual impairment exceeds the national average. In Mumbai's M/E ward, one of the city's most densely populated slums, nearly 2% of residents are blind and 13% live with visual impairment, yet 66% of that blindness and 84% of that impairment is treatable.</p>
-              <p style="margin-bottom: 0.75rem;">The program takes a pocket-based approach, bringing awareness, community engagement and screening directly into neighborhoods, with at least six months of follow-up to build lasting eye-health habits. ʼSakhisʼ, women from the community are trained on two cutting-edge portable tools: Remidio's split lamp for a thorough anterior eye exam, and a handheld fundus camera that delivers high-quality retinal screening in under a minute.</p>
-              <p>The goal is to screen and treat preventable causes of blindness — cataract, uncorrected refractive error, glaucoma, and diabetic retinopathy, while building a sustainable model through links to existing government schemes and strengthening the community's long-term access to and habits around eye care.</p>
+              <p style="margin-bottom: 0.75rem;">The program takes a pocket-based approach, bringing awareness, community engagement and screening directly into neighborhoods, with at least six months of follow-up to build lasting eye-health habits. 'Sakhis', women from the community, are trained on two cutting-edge portable tools: Remidio's slit lamp for a thorough anterior eye exam, and a handheld fundus camera that delivers high-quality retinal screening in under a minute.</p>
+              <p>The goal is to screen and treat preventable causes of blindness — cataract, uncorrected refractive error, glaucoma, and diabetic retinopathy — while building a sustainable model through links to existing government schemes and strengthening the community's long-term access to and habits around eye care.</p>
             </div>
-            <div class="impact-label-tag">Expected Impact</div>
+            <div class="impact-label-tag">Impact Snapshot</div>
             <div class="impact-row">
-              <div class="impact-stat"><div class="stat-value">45,000+</div><div class="stat-label">Free eye screenings</div></div>
-              <div class="impact-stat"><div class="stat-value">25%</div><div class="stat-label">Require vision evaluation</div></div>
-              <div class="impact-stat"><div class="stat-value">250</div><div class="stat-label">Surgeries for cataract &amp; glaucoma</div></div>
-              <div class="impact-stat"><div class="stat-value">1,000</div><div class="stat-label">Spectacles for refractive correction</div></div>
-              <div class="impact-stat"><div class="stat-value">DR</div><div class="stat-label">Screening before permanent vision loss</div></div>
+              <div class="impact-stat"><div class="stat-value">3,300+</div><div class="stat-label">Stage 1: Door-to-door screenings (60% women)</div></div>
+              <div class="impact-stat"><div class="stat-value">570+</div><div class="stat-label">Stage 2: Referred to Vision Centre for evaluation</div></div>
+              <div class="impact-stat"><div class="stat-value">175</div><div class="stat-label">Spectacles dispensed</div></div>
+              <div class="impact-stat"><div class="stat-value">44</div><div class="stat-label">Stage 3: Referred from Vision Centre to SSEI</div></div>
+              <div class="impact-stat"><div class="stat-value">8</div><div class="stat-label">Surgeries completed at SSEI</div></div>
             </div>
           </div>
         </div>
 
-        <!-- Partner: Venture Center (2 projects) -->
-        <div class="partner-card">
+        <!-- Partner: Venture Center (consolidated 3 initiatives) -->
+        <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_venture.jpg" alt="Venture Center" class="partner-img">
+            <img src="/images/partner_venture_v2.jpg" alt="Dr. Priti Rao speaking at Venture Center Startup Awards" class="partner-img" loading="lazy">
             <div class="partner-info">
               <h3>Venture Center</h3>
-              <div class="partner-title-meta">Pune, Maharashtra | Incubated startups & ecosystem</div>
+              <div class="partner-title-meta">Pune, Maharashtra | Incubated startups &amp; ecosystem</div>
               <div class="partner-url"><a href="https://venturecenter.co.in" target="_blank" rel="noopener noreferrer">venturecenter.co.in <svg class="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></div>
-              <p class="partner-description" style="margin-top: 1rem; font-size: 0.95rem; color: var(--color-text); line-height: 1.6;">Venture Center was set up by the National Chemical Laboratory under CSIR as a non-profit incubator. It was incorporated as the “Entrepreneurship Development Center” and is an approved incubator of the National Science and Technology Entrepreneurship Development Board (DST-NSTEDB) and the Department of Biotechnology’s Biotechnology Industry Research Assistance Council (BIRAC).</p>
+              <p class="partner-description">Venture Center was set up by the National Chemical Laboratory under CSIR as a non-profit incubator. It was incorporated as the “Entrepreneurship Development Center” and is an approved incubator of the National Science and Technology Entrepreneurship Development Board (DST-NSTEDB) and the Department of Biotechnology’s Biotechnology Industry Research Assistance Council (BIRAC).</p>
             </div>
           </div>
-
-          <!-- Project 1: CoE for Clean Energy & Green Hydrogen -->
           <div class="project-card">
-            <div class="project-label">Project 1 of 2</div>
-            <h4>Center of Excellence for Clean Energy &amp; Green Hydrogen</h4>
-            <div class="project-meta">Pune, Maharashtra | Incubated startups &amp; ecosystem | Grant: 2025 – 2026</div>
+            <div class="project-label">Project</div>
+            <h4>Nurturing Deep Tech &amp; Innovation Ecosystem</h4>
+            <div class="project-meta">Pune, Maharashtra | Incubated startups &amp; ecosystem | Grant: 2025 – 2027</div>
             <div class="project-desc">
-              <p style="margin-bottom: 0.75rem;">India's commitments to COP26 and UNFCCC include reducing GDP emissions intensity by 45% and achieving 50% non-fossil fuel energy capacity by 2030. To meet these goals, initiatives in Clean Energy (CE) and Green Hydrogen (GH2) are crucial for energy independence, reducing reliance on imports, and creating socio-economic benefits.</p>
-              <p style="margin-bottom: 0.75rem;">The Center for Clean Energy (CoE) and Green Hydrogen will focus on:</p>
-              <ul style="margin-bottom: 0.75rem; padding-left: 1.5rem;">
-                <li>Energy generation and new fuels: solar, wind, biomass and green hydrogen</li>
-                <li>Energy storage: Batteries, supercapacitors and advanced technologies.</li>
-                <li>End-use sectors: Mobility, industrial power and urban energy needs.</li>
+              <p style="margin-bottom: 0.75rem;">Innovation requires more than promising ideas; it needs strong institutions, infrastructure and an enabling ecosystem to translate research into scalable solutions. Through our partnership with Venture Center, RAFT is supporting three complementary initiatives:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li style="margin-bottom: 0.5rem;"><strong>Clean Energy and Green Hydrogen:</strong> Establishing a Centre of Excellence to support startups developing solutions in renewable energy, energy storage, sustainable mobility and green hydrogen.</li>
+                <li style="margin-bottom: 0.5rem;"><strong>Renewable Energy Infrastructure:</strong> Supporting solar power infrastructure at Venture Center to reduce dependence on grid electricity and reinvest savings into incubation programmes and startup support.</li>
+                <li><strong>Deep Tech Entrepreneurship:</strong> Supporting Venture Center's Startup Awards to recognise and encourage science- and technology-led entrepreneurs addressing real-world challenges.</li>
               </ul>
-              <p>It will offer services and training programs to startups and stakeholders in the ecosystem. The project will support start-ups developing clean energy, sustainable mobility, environmental technologies, carbon management and circular economy solutions. The CoE is a significant step toward building a self-sufficient and innovative clean energy ecosystem in India.</p>
             </div>
             <div class="impact-label-tag">Expected Impact</div>
             <div class="impact-row">
-              <div class="impact-stat"><div class="stat-value">60+</div><div class="stat-label">New startups incubated</div></div>
-              <div class="impact-stat"><div class="stat-value">1,000+</div><div class="stat-label">New jobs created</div></div>
-              <div class="impact-stat"><div class="stat-value">50+</div><div class="stat-label">Events, workshops &amp; hackathons</div></div>
-              <div class="impact-stat"><div class="stat-value">60+</div><div class="stat-label">Mentors &amp; domain experts</div></div>
-              <div class="impact-stat"><div class="stat-value">20+</div><div class="stat-label">Strategic partnerships</div></div>
-              <div class="impact-stat"><div class="stat-value">15+</div><div class="stat-label">Startups to raise funding</div></div>
+              <div class="impact-stat"><div class="stat-value">60+</div><div class="stat-label">Startups to be incubated</div></div>
+              <div class="impact-stat"><div class="stat-value">100+</div><div class="stat-label">New jobs created by incubated startups</div></div>
+              <div class="impact-stat"><div class="stat-value">50+</div><div class="stat-label">Events, workshops &amp; hackathons organised</div></div>
+              <div class="impact-stat"><div class="stat-value">45 kWp</div><div class="stat-label">Solar capacity installed</div></div>
+              <div class="impact-stat"><div class="stat-value">&#x20B9;8L+</div><div class="stat-label">Annual savings in electricity</div></div>
+              <div class="impact-stat"><div class="stat-value">17</div><div class="stat-label">Science &amp; tech-led startups recognised</div></div>
             </div>
           </div>
+        </div>
 
-          <!-- Project 2: Solar Panel Installations -->
+        <!-- Partner: BVP South Pune Charitable Trust & MakersHive Innovations -->
+        <div class="partner-card reveal">
+          <div class="partner-header">
+            <img src="/images/partner_bvp_makershive.jpg" alt="Nipuna Hastha myoelectric bionic hand consultation camp with BVP South Pune and RAFT" class="partner-img" style="object-position: center 25%;" loading="lazy">
+            <div class="partner-info">
+              <h3>BVP South Pune Charitable Trust &amp; MakersHive Innovations</h3>
+              <div class="partner-title-meta">Pune, Maharashtra | Upper-limb amputees</div>
+              <div class="partner-url"><a href="https://bvpindia.com" target="_blank" rel="noopener noreferrer">bvpindia.com <svg class="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></div>
+              <p class="partner-description">BVP South Pune Charitable Trust enables persons with limb loss to regain mobility, confidence and independence through access to artificial limbs and rehabilitation support. The Trust seeks to make rehabilitation more accessible to those facing financial and social barriers, promoting dignity, inclusion and self-reliance. MakersHive Innovations leverages indigenous technological innovation to make advanced assistive technology accessible and affordable for persons with upper-limb amputations. Its flagship innovation, KalArm&reg;, is India's first fully functional, mobile app-enabled bionic hand, developed with the socio-economic realities of developing countries in mind.</p>
+            </div>
+          </div>
           <div class="project-card">
-            <div class="project-label">Project 2 of 2</div>
-            <h4>Solar Panel Installations</h4>
-            <div class="project-meta">Pune, Maharashtra | Incubated startups | Grant: 2025 – 2026</div>
+            <div class="project-label">Project</div>
+            <h4>Nipuna Hastha</h4>
+            <div class="project-meta">Pune, Maharashtra | Upper-limb amputees | Grant: 2026 – 2027</div>
             <div class="project-desc">
-              <p style="margin-bottom: 0.75rem;">Venture Centre has a goal of 100% renewal energy by 2030. Currently, ~20% is attained through renewable energy. To increase it to 50%, they need to install solar photovoltaic systems covering roughly 10,000 sq.ft of land space and producing 150 KWp of power.</p>
-              <p style="margin-bottom: 0.75rem;">Installing this solar panel system will replace 20-30% grid power usage, replacing conventional fossil fuels with renewable energy.</p>
-              <p>The annual savings generated through reduced electricity expenditure will be reinvested towards strengthening incubation programmes, startup support activities, and innovation infrastructure, thereby enhancing the long-term sustainability of the incubator.</p>
+              <p style="margin-bottom: 0.75rem;">For upper-limb amputees, everyday activities can present significant challenges, and access to advanced assistive technology remains limited by financial and accessibility barriers.</p>
+              <p style="margin-bottom: 0.75rem;">'Nipun', an indigenously developed, AI-enabled myoelectric hand by technology partner MakersHive Innovations, uses adaptive muscle-signal processing to enable more responsive and intuitive hand movements.</p>
+              <p>BVP South Pune Charitable Trust aims to make this advanced Indian assistive technology accessible to 25 upper-limb amputees in Maharashtra, combining personalised device fitment with structured rehabilitation and functional training to improve independence in everyday activities.</p>
             </div>
             <div class="impact-label-tag">Expected Impact</div>
             <div class="impact-row">
-              <div class="impact-stat"><div class="stat-value">45 kWp</div><div class="stat-label">Solar capacity installed</div></div>
-              <div class="impact-stat"><div class="stat-value">64,800</div><div class="stat-label">Units generated annually</div></div>
-              <div class="impact-stat"><div class="stat-value">&#x20B9;8.10L</div><div class="stat-label">Estimated annual savings</div></div>
-              <div class="impact-stat"><div class="stat-value">180/day</div><div class="stat-label">Average units generated</div></div>
+              <div class="impact-stat"><div class="stat-value">25</div><div class="stat-label">Upper-limb amputees supported</div></div>
+              <div class="impact-stat"><div class="stat-value">Independence</div><div class="stat-label">Increased ease in daily activities</div></div>
+              <div class="impact-stat"><div class="stat-value">Functional Control</div><div class="stat-label">Personalised fitment &amp; calibration</div></div>
+              <div class="impact-stat"><div class="stat-value">Adoption</div><div class="stat-label">Increased access to assistive technology</div></div>
+              <div class="impact-stat"><div class="stat-value">Follow-up</div><div class="stat-label">Dedicated assistance &amp; rehabilitation</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Partner: TANUH Foundation -->
+        <div class="partner-card reveal">
+          <div class="partner-header">
+            <img src="/images/partner_tanuh.jpg" alt="Frontline health worker using TANUH's AI-powered mobile oral cancer screening tool" class="partner-img" style="object-position: center center;" loading="lazy">
+            <div class="partner-info">
+              <h3>TANUH Foundation</h3>
+              <div class="partner-title-meta">Raigad district, Maharashtra | Adults aged 30+</div>
+              <div class="partner-url"><a href="https://tanuh.ai" target="_blank" rel="noopener noreferrer">tanuh.ai <svg class="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></div>
+              <p class="partner-description">TANUH Foundation is the AI Centre of Excellence in Healthcare established by the Ministry of Education, Government of India, at the Indian Institute of Science (IISc), Bengaluru. TANUH develops and deploys scalable artificial intelligence solutions for the early detection, risk prediction and management of non-communicable diseases at the point of care. Bringing together expertise in machine learning, digital health, public health, engineering and clinical practice, TANUH seeks to bridge the gap between technological innovation and healthcare delivery, enabling more accessible, timely and effective healthcare.</p>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-label">Project</div>
+            <h4>Aarogya Aarohan</h4>
+            <div class="project-meta">Cluster in Raigad district, Maharashtra | Adults aged 30+ | Grant: 2026 – 2027</div>
+            <div class="project-desc">
+              <p style="margin-bottom: 0.75rem;">India loses about 80,000 people to oral cancer every year, making it the leading cancer among Indian men. Oral potentially malignant disorders are visible years before cancer develops, which makes oral cancer one of the most screenable cancers. Yet most cases are diagnosed at an advanced stage because there are too few specialists to examine people in the community.</p>
+              <p style="margin-bottom: 0.75rem;">Aarogya Aarohan uses an AI-powered, mobile-based screening tool to help frontline health workers identify potentially suspicious oral lesions at the community level. Using photographs captured on a low-cost Android phone, the tool analyses lesions alongside basic demographic and habit history, such as tobacco, areca nut and alcohol use.</p>
+              <p>A lightweight deep-learning model processes images directly on the device, classifying lesions and providing referral guidance within seconds. Designed to work offline, the tool enables screening even in areas with limited internet connectivity. The model has demonstrated approximately 85% sensitivity and specificity in validation, with results generated in around 300 milliseconds on the device.</p>
+            </div>
+            <div class="impact-label-tag">Expected Impact</div>
+            <div class="impact-row">
+              <div class="impact-stat"><div class="stat-value">30,000</div><div class="stat-label">Adults (30+) screened</div></div>
+              <div class="impact-stat"><div class="stat-value">40</div><div class="stat-label">Frontline health workers trained</div></div>
+              <div class="impact-stat"><div class="stat-value">Within 48 hrs</div><div class="stat-label">90% of flagged screens reviewed by a tele-specialist</div></div>
+              <div class="impact-stat"><div class="stat-value">High-Risk Cases</div><div class="stat-label">Confirmed ACTREC appointment &amp; cytology/biopsy diagnosis</div></div>
+              <div class="impact-stat"><div class="stat-value">Confirmed Cases</div><div class="stat-label">Continue in Tata Memorial Centre's treatment pathway</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PILLAR 5: DISABILITY INCLUSION -->
+      <div id="disability" class="pillar-section">
+        <div class="pillar-header reveal">
+          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="4" r="2"/>
+            <path d="M18 10.5C17.17 9.57 15.65 9 14 9h-4c-1.65 0-3.17.57-4 1.5"/>
+            <path d="M8 14h8"/>
+            <path d="M12 11v8"/>
+            <path d="M8 21l4-3 4 3"/>
+          </svg>
+          <h3>Disability Inclusion</h3>
+        </div>
+
+        <!-- Partner: Saptrishi Foundation -->
+        <div class="partner-card reveal">
+          <div class="partner-header">
+            <img src="/images/partner_saptrishi.jpg" alt="Saptrishi Foundation Integrated One Stop Solution Camp facilitation desks" class="partner-img" loading="lazy">
+            <div class="partner-info">
+              <h3>Saptrishi Foundation</h3>
+              <div class="partner-title-meta">Pune &amp; Pimpri Chinchwad, Maharashtra | 1,000 persons with disabilities &amp; families</div>
+              <div class="partner-url"><a href="https://saptrishifoundation.org" target="_blank" rel="noopener noreferrer">saptrishifoundation.org <svg class="external-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></div>
+              <p class="partner-description">Saptrishi Foundation works to empower persons with disabilities and underserved communities by addressing systemic barriers to accessing essential services and entitlements. Recognizing the challenges families face in navigating fragmented support systems, the Foundation leverages technology, grassroots outreach and multi-stakeholder partnerships to simplify access to disability-related services. Through its digital platform, mobile application and facilitation camps, it enables access to disability certification, identity documentation, government welfare schemes and other essential services.</p>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-label">Project</div>
+            <h4>Integrated One Stop Solution Camp</h4>
+            <div class="project-meta">Pune Municipal Corporation &amp; Pimpri Chinchwad Municipal Corporation, Maharashtra | 1,000 persons with disabilities &amp; families | Grant: 2026 – 2027</div>
+            <div class="project-desc">
+              <p style="margin-bottom: 0.75rem;">Many families raising a child with an intellectual disability, autism spectrum disorder or cerebral palsy struggle to access the entitlements they are legally eligible for. Documents such as the UDID card, Aadhaar, health insurance and guardianship certificates sit across different offices, each with its own process, and families often give up midway. Many families also have no long-term financial plan for the future of their child.</p>
+              <p>This project brings all of these services together in a single place through a series of Integrated One Stop Solution Camps, providing families of persons with disabilities a single-window access point for essential documents, schemes and insurance. Each camp facilitates access to 10 essential services across Identity &amp; Disability Documentation, Health Insurance, Government Benefits, Legal Security and Financial Security.</p>
+            </div>
+            <div class="impact-label-tag">Expected Impact</div>
+            <div class="impact-row">
+              <div class="impact-stat"><div class="stat-value">1,000</div><div class="stat-label">Persons with disabilities aged 5–25</div></div>
+              <div class="impact-stat"><div class="stat-value">9 Camps</div><div class="stat-label">3 Mega, 2 Mini &amp; 4 Micro camps</div></div>
+              <div class="impact-stat"><div class="stat-value">10 Services</div><div class="stat-label">Across 5 areas covered in each camp</div></div>
+              <div class="impact-stat"><div class="stat-value">Focused On</div><div class="stat-label">Intellectual Disabilities, Autism Spectrum Disorder, Cerebral Palsy</div></div>
+              <div class="impact-stat"><div class="stat-value">Supported By</div><div class="stat-label">Disability Commissioner, Government of Maharashtra</div></div>
             </div>
           </div>
         </div>
@@ -619,6 +767,6 @@
     </div>
   </footer>
 
-  <script src="/main.js"></script>
+  <script src="/main.js?v=2"></script>
 </body>
 </html>
