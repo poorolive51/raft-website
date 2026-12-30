@@ -70,23 +70,23 @@
     .partner-card:last-child { margin-bottom: 0; }
 
     .partner-header {
-      display: flex; align-items: stretch; gap: 0;
-      padding: 0;
+      display: flex; align-items: center; gap: 2.25rem;
+      padding: 1.75rem 2.25rem;
       border-bottom: 1px solid var(--color-border);
       background: linear-gradient(180deg, rgba(45, 49, 146, 0.03) 0%, transparent 100%);
     }
     .partner-header .partner-img {
-      width: 320px;
-      min-height: 240px;
-      max-height: 360px;
-      border-radius: 0;
+      width: 400px;
+      aspect-ratio: 10 / 7;
+      height: auto;
+      border-radius: var(--border-radius-md);
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center center;
       flex-shrink: 0;
-      border-right: 1px solid var(--color-border);
-      border-top-left-radius: var(--border-radius-lg);
+      border: 1px solid var(--color-border);
+      box-shadow: 0 4px 14px rgba(45, 49, 146, 0.08);
     }
-    .partner-header .partner-info { padding: 2.25rem 2.5rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .partner-header .partner-info { padding: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; flex: 1; min-width: 0; }
     .partner-header .partner-info h3 { font-size: 1.5rem; margin-bottom: 0.25rem; color: var(--color-primary); }
     
     .partner-title-meta {
@@ -156,17 +156,22 @@
     .impact-label-tag { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--color-primary); margin-bottom: 0.5rem; }
     .impact-label-tag::before { content: '⚡'; font-size: 0.8rem; }
 
-    @media (max-width: 768px) {
-      .partner-header { flex-direction: column; text-align: left; padding: 0; }
+    @media (max-width: 900px) {
+      .partner-header { flex-direction: column; align-items: stretch; gap: 0; text-align: left; padding: 0; }
       .partner-header .partner-img {
         width: 100%;
-        height: 240px;
-        max-height: 240px;
-        border-right: none;
+        aspect-ratio: 10 / 7;
+        height: auto;
+        max-height: 400px;
+        border: none;
         border-bottom: 1px solid var(--color-border);
         border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+        box-shadow: none;
       }
       .partner-header .partner-info { padding: 1.5rem; }
+    }
+
+    @media (max-width: 768px) {
       .project-card { padding: 1.5rem; }
       .project-card .impact-stat { max-width: none; }
       .pillar-header { flex-direction: column; text-align: center; gap: 0.5rem; }
@@ -298,7 +303,7 @@
         <!-- Partner: Aatmaja Foundation -->
         <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_aatmaja_v2.jpg" alt="Aatmaja Foundation scholars celebrating with Dr. Priti Rao" class="partner-img" loading="lazy">
+            <img src="/images/partner_aatmaja_v2.jpg" alt="Aatmaja Foundation scholars celebrating with Dr. Priti Rao" class="partner-img" style="object-position: center 55%;" loading="lazy">
             <div class="partner-info">
               <h3>Aatmaja Foundation</h3>
               <div class="partner-title-meta">Pune | Girls from socioeconomically disadvantaged backgrounds</div>
@@ -331,7 +336,7 @@
         <!-- Partner: Ayang Trust -->
         <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_hummingbird.jpg" alt="Ayang Trust – The Hummingbird School" class="partner-img" loading="lazy">
+            <img src="/images/partner_hummingbird.jpg" alt="Ayang Trust – The Hummingbird School" class="partner-img" style="object-position: center 45%;" loading="lazy">
             <div class="partner-info">
               <h3>Ayang Trust</h3>
               <div class="partner-title-meta">Majuli, Assam | Children from Mising Tribe, Assam</div>
@@ -371,7 +376,7 @@
         <!-- Partner: Sahyadri Sankalp Society -->
         <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_sahyadri_2.jpg" alt="Sahyadri Sankalp Society" class="partner-img" loading="lazy">
+            <img src="/images/partner_sahyadri_2.jpg" alt="Sahyadri Sankalp Society" class="partner-img" style="object-position: center 35%;" loading="lazy">
             <div class="partner-info">
               <h3>Sahyadri Sankalp Society</h3>
               <div class="partner-title-meta">Ratnagiri | Malabar Pied Hornbill, Great Hornbill, Malabar Grey Hornbill</div>
@@ -400,7 +405,7 @@
         <!-- Partner: HEAL -->
         <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_heal_v2.jpg" alt="Children welcoming HEAL's Catapults to Cameras Mobile Field Library" class="partner-img" loading="lazy">
+            <img src="/images/partner_heal_v2.jpg" alt="Children welcoming HEAL's Catapults to Cameras Mobile Field Library" class="partner-img" style="object-position: 60% 55%;" loading="lazy">
             <div class="partner-info">
               <h3>Human &amp; Environment Alliance League (HEAL)</h3>
               <div class="partner-title-meta">Jhargram, West Bengal | Boys from Hunting Communities &amp; Wildlife</div>
@@ -473,7 +478,7 @@
         <!-- Partner: Mann Deshi Foundation -->
         <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_manndeshi_v2.jpg" alt="Mann Deshi Foundation women farmers gathering" class="partner-img" loading="lazy">
+            <img src="/images/partner_manndeshi_v2.jpg" alt="Mann Deshi Foundation women farmers gathering" class="partner-img" style="object-position: 15% 40%;" loading="lazy">
             <div class="partner-info">
               <h3>Mann Deshi Foundation</h3>
               <div class="partner-title-meta">Satara, Sangli, Solapur, Pune district, Maharashtra | Women farmers</div>
@@ -503,7 +508,7 @@
         <!-- Partner: Gokhale Institute -->
         <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_gokhale_roots.jpg" alt="Gokhale Institute of Politics &amp; Economics" class="partner-img" loading="lazy">
+            <img src="/images/partner_gokhale_v2.jpg" alt="Gokhale Institute of Politics &amp; Economics community workshop" class="partner-img" style="object-position: center 40%;" loading="lazy">
             <div class="partner-info">
               <h3>Gokhale Institute of Politics &amp; Economics (GIPE)</h3>
               <div class="partner-title-meta">Mahad Taluka, Raigad district, Maharashtra | Tribal &amp; marginalized communities</div>
@@ -558,7 +563,7 @@
         <!-- Partner: Shantilal Shanghvi Eye Institute & Remidio -->
         <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_ssei_v2.jpg" alt="Project Ujjas community eye care launch with SSEI and Rao Family Trust" class="partner-img" loading="lazy">
+            <img src="/images/partner_ssei_v2.jpg" alt="Dr. Priti Rao speaking at the Project Ujjas launch with SSEI and Rao Family Trust" class="partner-img" style="object-position: 5% 20%;" loading="lazy">
             <div class="partner-info">
               <h3>Shantilal Shanghvi Eye Institute (SSEI) &amp; Remidio</h3>
               <div class="partner-title-meta">M/E Ward, Mumbai, Maharashtra | Community residents</div>
@@ -589,7 +594,7 @@
         <!-- Partner: Venture Center (consolidated 3 initiatives) -->
         <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_venture_v2.jpg" alt="Dr. Priti Rao speaking at Venture Center Startup Awards" class="partner-img" loading="lazy">
+            <img src="/images/partner_venture_v2.jpg" alt="Dr. Priti Rao speaking at Venture Center Startup Awards" class="partner-img" style="object-position: 85% 25%;" loading="lazy">
             <div class="partner-info">
               <h3>Venture Center</h3>
               <div class="partner-title-meta">Pune, Maharashtra | Incubated startups &amp; ecosystem</div>
@@ -624,7 +629,7 @@
         <!-- Partner: BVP South Pune Charitable Trust & MakersHive Innovations -->
         <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_bvp_makershive.jpg" alt="Nipuna Hastha myoelectric bionic hand consultation camp with BVP South Pune and RAFT" class="partner-img" style="object-position: center 25%;" loading="lazy">
+            <img src="/images/partner_bvp_makershive_v2.jpg" alt="Nipuna Hastha myoelectric bionic hand consultation camp with BVP South Pune and RAFT" class="partner-img" style="object-position: center 25%;" loading="lazy">
             <div class="partner-info">
               <h3>BVP South Pune Charitable Trust &amp; MakersHive Innovations</h3>
               <div class="partner-title-meta">Pune, Maharashtra | Upper-limb amputees</div>
@@ -655,7 +660,7 @@
         <!-- Partner: TANUH Foundation -->
         <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_tanuh.jpg" alt="Frontline health worker using TANUH's AI-powered mobile oral cancer screening tool" class="partner-img" style="object-position: center center;" loading="lazy">
+            <img src="/images/partner_tanuh.jpg" alt="Frontline health worker using TANUH's AI-powered mobile oral cancer screening tool" class="partner-img" style="object-position: 52% 45%;" loading="lazy">
             <div class="partner-info">
               <h3>TANUH Foundation</h3>
               <div class="partner-title-meta">Raigad district, Maharashtra | Adults aged 30+</div>
@@ -700,7 +705,7 @@
         <!-- Partner: Saptrishi Foundation -->
         <div class="partner-card reveal">
           <div class="partner-header">
-            <img src="/images/partner_saptrishi.jpg" alt="Saptrishi Foundation Integrated One Stop Solution Camp facilitation desks" class="partner-img" loading="lazy">
+            <img src="/images/partner_saptrishi.jpg" alt="Saptrishi Foundation Integrated One Stop Solution Camp facilitation desks" class="partner-img" style="object-position: 20% 35%;" loading="lazy">
             <div class="partner-info">
               <h3>Saptrishi Foundation</h3>
               <div class="partner-title-meta">Pune &amp; Pimpri Chinchwad, Maharashtra | 1,000 persons with disabilities &amp; families</div>
