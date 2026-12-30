@@ -1,10 +1,19 @@
 .git
 .github
-Project Photos
+.DS_Store
+.wrangler
+_local_sources
+Project Photos*
 Project_Photos
+scripts
+pip_packages
+node_modules
 *.py
 *.md
 *.jsonc
-.wrangler
-images/grantee_ssei_orig.jpg
-node_modules
+*.pdf
+*.pptx
+*.docx
+*.dmg
+*.zip
+old_*

@@ -1,19 +1,25 @@
+# OS & tooling
 .DS_Store
+.wrangler/
+wrangler.jsonc
+node_modules/
+pip_packages/
+
+# Local source & archive files (not deployed)
+_local_sources/
+Project Photos*/
+Project_Photos/
+scripts/
+
+# Raw docs, binaries & temporary files
+*.pdf
+*.pptx
+*.docx
+*.dmg
+*.zip
+*.py
+old_*
 test.jpg
 team.jpg
 team_*.jpg
-*.pdf
-*.zip
-Project Photos/
-Project_Photos/
-*.py
-images/grantee_ssei_orig.jpg
 images/grantee_*_orig.jpg
-wrangler.jsonc
-.wrangler/
-Project Photos*
-*.pdf
-*.pptx
-old_*
-pip_packages/
-downloader_mac.dmg
